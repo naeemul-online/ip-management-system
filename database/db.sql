@@ -1,0 +1,26 @@
+IF DB_ID('ip_management') IS NULL
+BEGIN
+    CREATE DATABASE ip_management;
+END
+GO
+
+USE ip_management;
+GO
+
+CREATE TABLE users (
+    id INT PRIMARY KEY IDENTITY(1,1),
+    username NVARCHAR(100) NOT NULL UNIQUE,
+    password_hash NVARCHAR(255) NOT NULL,
+    role NVARCHAR(50) NOT NULL DEFAULT 'USER',
+    created_at DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO
+
+CREATE TABLE ip_addresses (
+    id INT PRIMARY KEY IDENTITY(1,1),
+    ip_address NVARCHAR(50) NOT NULL,
+    department NVARCHAR(100) NOT NULL,
+    status NVARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    created_at DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO
